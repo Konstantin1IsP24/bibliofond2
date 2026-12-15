@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>БиблиоФонд — Электронный каталог и абонемент</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23007bff'/%3E%3Cpath d='M16 16h24a6 6 0 0 1 6 6v26H22a6 6 0 0 0-6 6V16z' fill='%23ffffff'/%3E%3Cpath d='M22 48h24v4H22a2 2 0 0 0 0 4h26V48z' fill='%23d6e9ff'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+    <style>
+        body {
+            background-color: #eef2f7;
+            color: #2c353d;
+            font-family: "Segoe UI", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-link-custom {
+            color: #ffffff;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .nav-link-custom:hover,
+        .nav-link-custom.active {
+            color: #ffffff;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .alert-danger {
+            border-left: 4px solid #c82333;
+            border-radius: 4px;
+        }
+
+        .card {
+            border: 1px solid #d6dde5;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        .card h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a252f;
+            margin-bottom: 14px;
+        }
+
+        .card h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1f3a52;
+            margin-bottom: 10px;
+        }
+
+        .stats-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            padding: 12px 16px;
+            font-size: 14px;
+        }
+
+        .hero-illustration {
+            width: 100%;
+            max-height: 170px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #d6dde5;
+        }
+
+        .table thead th {
+            background-color: #eef3f8;
+            color: #1a252f;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f1f7ff;
+        }
+
+        .sidebar-card {
+            border-top: 3px solid #007bff;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-primary">
+        <a class="navbar-brand" href="#home" onclick="showPage('home'); return false;">БиблиоФонд</a>
+        <div>
+            <a id="nav-home" class="nav-link-custom active mr-3" href="#home" onclick="showPage('home'); return false;">Главная</a>
+            <a id="nav-list" class="nav-link-custom mr-3" href="#list" onclick="showPage('list'); return false;">Каталог книг</a>
+            <a id="nav-orders" class="nav-link-custom" href="#orders" onclick="showPage('orders'); return false;">Выдача книг</a>
+        </div>
+    </nav>
+
+    <!-- Главная страница -->
+    <section id="page-home" class="page-section active">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-8 py-3">
+                    <div class="alert alert-danger" role="alert">
+                        Внимание! Срок возврата книг по абонементу составляет 14 календарных дней.
+                    </div>
+
+                    <div class="card my-3">
+                        <div class="card-body">
+                            <h1>Электронный каталог библиотеки «БиблиоФонд»</h1>
+                            <p>
+                                <strong>Биб<u>лиоФонд</u></strong> — веб-сервис <u>автоматизации</u> учёта книжного фонда, расписания работы читальных залов и оформления выдачи изданий.
+                            </p>
+                            <img class="hero-illustration my-2" alt="Читальный зал и книжный фонд библиотеки БиблиоФонд" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='170' viewBox='0 0 800 170'%3E%3Crect width='800' height='170' fill='%23f4f8fc'/%3E%3Crect x='24' y='24' width='180' height='122' rx='8' fill='%23007bff'/%3E%3Ctext x='42' y='74' fill='%23ffffff' font-family='Arial,sans-serif' font-size='22' font-weight='bold'%3EБиблиоФонд%3C/text%3E%3Ctext x='42' y='104' fill='%23dcebff' font-family='Arial,sans-serif' font-size='14'%3EАбонемент и каталог%3C/text%3E%3Crect x='224' y='24' width='552' height='122' rx='8' fill='%23ffffff' stroke='%23d6dde5'/%3E%3Ctext x='246' y='62' fill='%231a252f' font-family='Arial,sans-serif' font-size='18' font-weight='bold'%3EИнформационная система учёта книг%3C/text%3E%3Ctext x='246' y='92' fill='%23495057' font-family='Arial,sans-serif' font-size='14'%3EПроверка наличия изданий, расписание залов и быстрое оформление выдачи.%3C/text%3E%3Ctext x='246' y='118' fill='%23007bff' font-family='Arial,sans-serif' font-size='14'%3EСтатический хостинг: GitHub Pages%3C/text%3E%3C/svg%3E">
+                            <div class="mt-3">
+                                <a href="#list" class="btn btn-primary mr-2" onclick="showPage('list'); return false;">Перейти в каталог</a>
+                                <a href="#orders" class="btn btn-outline-primary" onclick="showPage('orders'); return false;">Оформить выдачу</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card my-3">
+                        <div class="card-body">
+                            <h2>Статистика фонда</h2>
+                            <div class="stats-box">
+                                Всего книг: <strong>4 850 экз.</strong> | Читателей: <strong>312 чел.</strong> | На руках: <strong>48 книг</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card my-3">
+                        <div class="card-body">
+                            <h2>Режим работы абонемента и читального зала</h2>
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>День недели</th>
+                                        <th>Время работы</th>
+                                        <th>Отдел обслуживания</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Понедельник — пятница</td>
+                                        <td>09:00 — 19:00</td>
+                                        <td>Абонемент и читальный зал</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Суббота</td>
+                                        <td>10:00 — 17:00</td>
+                                        <td>Выдача и возврат литературы</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Воскресенье</td>
+                                        <td>Выходной день</td>
+                                        <td>Санитарный и технический день</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 py-3">
+                    <div class="card sidebar-card my-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Читательский билет</h5>
+                            <p class="card-text">Просмотрите доступные книги в каталоге или оформите выдачу на 14 дней.</p>
+                            <a href="#orders" class="btn btn-primary btn-block mb-2" onclick="showPage('orders'); return false;">Оформить выдачу</a>
+                            <a href="#list" class="btn btn-outline-primary btn-block" onclick="showPage('list'); return false;">Каталог книг</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Каталог книг -->
+    <section id="page-list" class="page-section">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-8 py-3">
+                    <div class="card my-3">
+                        <div class="card-body">
+                            <h1>Каталог книжного фонда</h1>
+                            <p>Актуальный список популярных изданий в системе <strong>Биб<u>лиоФонд</u></strong>.</p>
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Инв. №</th>
+                                        <th>Автор</th>
+                                        <th>Название книги</th>
+                                        <th>Статус</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>ИНВ-1042</td>
+                                        <td>М.А. Булгаков</td>
+                                        <td>Мастер и Маргарита</td>
+                                        <td>В наличии</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ИНВ-1087</td>
+                                        <td>А.С. Пушкин</td>
+                                        <td>Евгений Онегин</td>
+                                        <td>В наличии</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ИНВ-1124</td>
+                                        <td>Р. Мартин</td>
+                                        <td>Чистый код</td>
+                                        <td>Выдана</td>
+                                    </tr>
+                                    <tr>
+                                        <td>ИНВ-1215</td>
+                                        <td>Э. Таненбаум</td>
+                                        <td>Компьютерные сети</td>
+                                        <td>В наличии</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <a href="#orders" class="btn btn-primary mr-2" onclick="showPage('orders'); return false;">Оформить выдачу</a>
+                            <a href="#home" class="btn btn-secondary" onclick="showPage('home'); return false;">На главную</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 py-3">
+                    <div class="card sidebar-card my-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Навигация по сайту</h5>
+                            <p class="card-text">Перейдите на главную страницу с расписанием или к форме выдачи книги.</p>
+                            <a href="#home" class="btn btn-primary btn-block mb-2" onclick="showPage('home'); return false;">Главная</a>
+                            <a href="#orders" class="btn btn-outline-primary btn-block" onclick="showPage('orders'); return false;">Выдача книг</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Выдача книг -->
+    <section id="page-orders" class="page-section">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-8 py-3">
+                    <div class="card my-3">
+                        <div class="card-body">
+                            <h1>Оформление выдачи книги</h1>
+                            <form onsubmit="event.preventDefault(); document.getElementById('orderStatus').style.display='block';">
+                                <div class="form-group">
+                                    <label for="bookSelect">Издание (инвентарный номер)</label>
+                                    <select class="form-control" id="bookSelect">
+                                        <option>ИНВ-1042 — М.А. Булгаков, «Мастер и Маргарита»</option>
+                                        <option>ИНВ-1087 — А.С. Пушкин, «Евгений Онегин»</option>
+                                        <option>ИНВ-1215 — Э. Таненбаум, «Компьютерные сети»</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="readerInput">Читатель (ФИО или № билета)</label>
+                                    <input type="text" class="form-control" id="readerInput" placeholder="Например: Ерёмин К.Н., билет № 0418">
+                                </div>
+                                <div class="form-group">
+                                    <label for="dateInput">Дата возврата</label>
+                                    <input type="date" class="form-control" id="dateInput">
+                                </div>
+                                <button type="submit" class="btn btn-primary mr-2">Подтвердить выдачу</button>
+                                <a href="#list" class="btn btn-secondary" onclick="showPage('list'); return false;">К каталогу книг</a>
+                            </form>
+                            <div id="orderStatus" class="alert alert-success mt-3" style="display:none;">
+                                Заявка на выдачу книги сформирована.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 py-3">
+                    <div class="card sidebar-card my-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Правила абонемента</h5>
+                            <p class="card-text">Книги выдаются сроком на 14 календарных дней с возможностью продления.</p>
+                            <a href="#list" class="btn btn-primary btn-block mb-2" onclick="showPage('list'); return false;">Каталог книг</a>
+                            <a href="#home" class="btn btn-outline-primary btn-block" onclick="showPage('home'); return false;">Главная</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function showPage(pageName) {
+            ['home', 'list', 'orders'].forEach(function (name) {
+                var sec = document.getElementById('page-' + name);
+                var nav = document.getElementById('nav-' + name);
+                if (sec) sec.classList.toggle('active', name === pageName);
+                if (nav) nav.classList.toggle('active', name === pageName);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
